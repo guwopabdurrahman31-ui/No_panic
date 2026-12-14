@@ -8,6 +8,7 @@ import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
@@ -56,12 +57,17 @@ public final class LauncherActivity extends Activity {
         safeAreaContainer.addView(webView);
         ViewCompat.setOnApplyWindowInsetsListener(safeAreaContainer, (view, windowInsets) -> {
             Insets safeArea = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
             view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom);
             return windowInsets;
         });
         setContentView(safeAreaContainer);
         ViewCompat.requestApplyInsets(safeAreaContainer);
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::navigateBack);
+        }
 
         if (savedInstanceState == null) {
             webView.loadUrl(START_URL);
@@ -138,11 +144,18 @@ public final class LauncherActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        navigateBack();
+    }
+
+    private void navigateBack() {
+        if (webView == null) return;
+        webView.evaluateJavascript(
+                "typeof handleAppBack === 'function' && handleAppBack()",
+                consumed -> {
+                    if (webView == null || "true".equals(consumed)) return;
+                    if (webView.canGoBack()) webView.goBack();
+                    else finish();
+                });
     }
 
     @Override

@@ -147,7 +147,7 @@ h1{font-size:1.4rem; font-weight:700; margin:2px 0 4px; letter-spacing:-.02em;}
 .evbox .more{font-size:.72rem; color:var(--day-sub);}
 .evbox .basis{font-size:.76rem; color:var(--day-sub); margin-top:3px;}
 .evbox .detail{display:none; font-size:.78rem; color:var(--day-ink); margin-top:8px; line-height:1.6; border-top:1px solid var(--ev-line); padding-top:8px;}
-.evbox.open .detail{display:block;}
+.evbox[open] .detail{display:block;}
 
 .langtoggle{position:absolute; top:18px; right:18px; display:flex; gap:2px; background:var(--day-card); border-radius:20px; padding:3px;}
 .langtoggle button{border:none; background:transparent; min-width:44px; min-height:44px; padding:8px 12px; border-radius:18px; font-size:.78rem; font-weight:700; color:var(--day-sub); cursor:pointer; font-family:inherit;}
@@ -268,10 +268,10 @@ h1{font-size:1.4rem; font-weight:700; margin:2px 0 4px; letter-spacing:-.02em;}
 .method-expand{width:64px; padding:7px 5px; justify-content:center; flex-wrap:wrap; gap:2px; border:1px solid rgba(5,47,25,.30); border-radius:10px; background:rgba(255,255,255,.90); color:var(--method-green-ink); font-size:.73rem; line-height:1.25; text-align:center;}
 .method-expand span{word-break:keep-all;}
 .method-library[open] summary{margin-bottom:16px;}
-.quick-methods{margin:-4px 0 4px; padding:13px; border:1px solid rgba(8,116,60,.22); border-radius:16px; background:#eefaf1;}
+.quick-methods{margin:0; padding:10px; border:1px solid rgba(8,116,60,.22); border-radius:16px; background:#eefaf1;}
 .quick-methods-title{margin:0 0 10px; color:#176b3d; font-size:.78rem; font-weight:700; line-height:1.35;}
 .quick-method-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
-.quick-method{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:72px; padding:8px 5px; border:1px solid rgba(8,116,60,.22); border-radius:12px; background:#fff; color:#134d2e; font:inherit; font-size:.72rem; font-weight:700; line-height:1.3; text-align:center; cursor:pointer; word-break:keep-all;}
+.quick-method{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:72px; padding:8px 5px; border:1px solid rgba(8,116,60,.22); border-radius:12px; background:#fff; color:#134d2e; font:inherit; font-size:.86rem; font-weight:700; line-height:1.3; text-align:center; cursor:pointer; word-break:keep-all;}
 .quick-method svg{width:20px; height:20px; stroke-width:2;}
 .quick-method:active{transform:scale(.98);}
 .stagelabel{margin:20px 2px 9px; font-size:.73rem; letter-spacing:.03em;}
@@ -306,7 +306,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[onclick]:focus-visib
   .method-library summary{grid-template-columns:42px minmax(0,1fr) 60px; height:136px; min-height:136px; padding-left:13px; padding-right:11px; gap:9px;}
   .method-summary-icon{width:42px; height:42px;}
   .method-expand{width:60px;}
-  .quick-method{font-size:.68rem;}
+  .quick-method{font-size:.82rem;}
   .home-info{grid-template-columns:1fr;}
   .home-info .mcard{min-height:74px;}
 }
@@ -321,6 +321,56 @@ body:not(.web-context) .web-only{display:none !important;}
 body.web-context .app-only{display:none !important;}
 body.web-context:not(.lang-en) .web-only[lang-ko],body.web-context .web-only:not([lang-ko]):not([lang-en]){display:inline-flex !important;}
 body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
+/* Allow text scaling and keep the dialog in normal reading order. */
+[hidden]{display:none!important}
+.home-action,.method-library summary{height:auto;min-height:104px}
+.help-actions{display:grid;gap:6px;text-align:center}
+.help-actions button{font:inherit;font-weight:700;min-height:48px;border-radius:14px;padding:10px;background:#254f43;color:white;border:1px solid #254f43;cursor:pointer}
+#prepareHelp{background:white;color:#254f43;font-size:.9rem}
+.help-actions small{color:var(--day-sub);line-height:1.5;font-size:.8rem}
+.home-header{flex-wrap:wrap}
+.home-title{flex:1 1 150px}
+.method-summary-copy,.mbody,.method-expand,.quick-method,.home-title,.action-copy{min-width:0;overflow-wrap:anywhere}
+.method-expand span{word-break:normal}
+.evbox summary{list-style:none}
+.evbox[open] .more{display:none}
+.analytics-consent{max-height:85vh;overflow:auto}
+body.sos-open{overflow:hidden}
+body.sos-open #analyticsConsent,body.sos-open #offlineBadge{display:none!important}
+#signage{overflow:auto;overscroll-behavior:contain;justify-content:flex-start;align-items:stretch;gap:14px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+#signage>*{flex:none;width:100%;max-width:480px;margin-inline:auto}
+.sg-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.sg-close,.sg-dots,.sg-faa-dock,.sg-nav,.sg-safety{position:static}
+.sg-close{order:2;margin-left:auto}
+.sg-dots{order:3;width:100%}
+.sg-dots:empty{display:none}
+.sg-faa-dock{max-width:calc(100% - 54px)}
+.sg-faa-dock button{white-space:normal;padding:8px 12px}
+#sgBody{margin-block:auto;outline:none}
+.sg-word,.sg-hint,.faa-kr{word-break:keep-all;overflow-wrap:anywhere}
+.sg-hint{font-size:1rem;max-width:360px}
+.sg-safety{margin-block:0;color:#f6e9cd;font-size:.89rem}
+.sg-nav{height:auto;gap:6px}
+.sg-nav button{min-height:60px;border-radius:14px;padding:8px 4px;min-width:0}
+.sg-nav .mid{background:#ccead9;color:#173e32}
+.sg-nav .skip{font-size:.92rem}
+.faa-back{color:var(--faa-ink);text-align:left}
+.faa-back label{display:block;margin:10px 0;font-size:1rem;font-weight:700}
+.faa-back input{font-size:1rem;min-height:44px}
+.faa-flip{min-height:46px;width:100%;font-size:1rem;margin-top:10px}
+.faa-primary{background:#254f43;color:white}
+.faa-back p{margin:8px 0;line-height:1.5;font-size:.91rem}
+#faaError{color:#982018}
+.sg-icon-lg svg{stroke:#a9c9b6}
+.sg-breath,.sg-wave{margin-inline:auto}
+@media(max-height:500px){
+ #signage{gap:8px}
+ .sg-icon-lg,.faa-card svg{display:none}
+ .sg-step{margin:0}
+ .sg-word{font-size:1.4rem}
+ .sg-hint{margin-top:4px;max-width:none}
+ .sg-nav button{min-height:48px}
+}
 </style>
 
 </head>
@@ -337,7 +387,8 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
 
 <!-- ===== 풀스크린 표지판(발작중) ===== -->
 <div id="signage" role="dialog" aria-modal="true" aria-label="공황 SOS 단계별 안내">
-  <button id="sgCloseBtn" class="sg-close" onclick="dismissSignage()" aria-label="닫기">✕</button>
+  <div class="sg-header">
+  <button id="sgCloseBtn" class="sg-close" onclick="cardView ? closeHelp() : dismissSignage()" aria-label="닫기">✕</button>
   <div class="sg-dots" id="sgDots"></div>
   <div class="sg-faa-dock">
     <button id="sgFaaBtn" onclick="openFaaFromSignage()" aria-label="나를 도와주세요 — 승무원·주변 사람에게 보여주기">
@@ -345,7 +396,8 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
       <span lang-ko>나를 도와주세요</span><span lang-en>Help me</span>
     </button>
   </div>
-  <div id="sgBody"></div>
+  </div>
+  <div id="sgBody" tabindex="-1"></div>
   <p id="sgSafety" class="sg-safety" hidden></p>
   <div class="sg-nav" id="sgNav">
     <button id="sgPrevBtn" onclick="sgPrev()" aria-label="이전 단계">‹</button>
@@ -358,12 +410,11 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
 
   <!-- ===== 홈 ===== -->
   <div id="home" class="screen on">
-    <div id="offlineBadge" style="display:none; position:fixed; bottom:calc(env(safe-area-inset-bottom, 0px) + 12px); left:50%; transform:translateX(-50%); font-size:.8rem; font-weight:700; padding:7px 16px; border-radius:16px; z-index:999; box-shadow:0 2px 10px rgba(0,0,0,.15); white-space:nowrap;"></div>
     <div class="home-header">
       <div class="home-title">
         <h1 lang-ko>공황패스 SOS</h1>
         <h1 lang-en>Panic Pass SOS</h1>
-        <p class="lead" lang-ko>하나씩 게임하듯 따라하며 공황의 순간을 지나가도록 도와드려요.</p>
+        <p class="lead" lang-ko>지금 할 수 있는 한 가지부터 함께해요.</p>
         <p class="lead" lang-en>Follow one step at a time to help you through a moment of panic.</p>
       </div>
       <div id="langToggle" class="langtoggle" role="group" aria-label="언어 선택">
@@ -373,19 +424,40 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     </div>
 
     <div class="home-actions">
-      <button class="home-action home-action-sos" onclick="openSignage('guided')">
+      <button class="home-action home-action-sos" onclick="openSignage('emergency')">
         <span class="action-icon" aria-hidden="true">SOS</span>
         <span class="action-copy">
           <strong lang-ko>지금 공황 SOS 시작</strong><strong lang-en>Start Panic SOS now</strong>
-          <small lang-ko>한 단계씩 따라가고, 필요하면 도움 카드도 보여주세요</small><small lang-en>Follow one step at a time; a help card is ready if you need it</small>
+          <small lang-ko>바로 첫 동작부터 시작해요</small><small lang-en>Go straight to the first step</small>
         </span>
         <svg class="action-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </button>
+      <div class="help-actions">
+        <button id="showHelp" onclick="openSignage('help')"><span lang-ko>주변 사람에게 도움 카드 보여주기</span><span lang-en>Show someone my help card</span></button>
+        <small lang-ko>화면을 직접 보여주세요. 신고나 문자 전송은 되지 않아요.</small><small lang-en>Show your screen. No call or message is sent.</small>
+      </div>
+      <section class="quick-methods" aria-labelledby="quickTitle">
+      <p class="quick-methods-title" id="quickTitle"><span lang-ko>바로 해보기</span><span lang-en>Quick actions</span></p>
+      <div class="quick-method-list">
+        <button type="button" class="quick-method" onclick="go('breath')">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15c0-5 2-9 6-9s6 4 6 9-2 4-6 4-6 1-6-4Z"/></svg>
+          <span lang-ko>숨쉬기</span><span lang-en>Breathing</span>
+        </button>
+        <button type="button" class="quick-method" onclick="go('ground')">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          <span lang-ko>오감 느끼기</span><span lang-en>Grounding</span>
+        </button>
+        <button type="button" class="quick-method" onclick="go('music')">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span lang-ko>진정 음악</span><span lang-en>Calming sounds</span>
+        </button>
+      </div>
+    </section>
       <button class="home-action home-action-state" onclick="go('look')">
         <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="m17 2 4 3-4 3"/></svg></span>
         <span class="action-copy">
-          <strong lang-ko>내 상태에 맞게 한 단계씩 따라하기</strong><strong lang-en>Start with what I’m feeling</strong>
-          <small lang-ko>지금 느껴지는 몸·마음의 신호를 고르면, 시작하기 쉬운 한 단계를 보여드려요</small><small lang-en>Choose a body or mind signal you feel now, and we’ll show one easy place to start</small>
+          <strong lang-ko>지금 상태에 맞춰 고르기</strong><strong lang-en>Start with what I’m feeling</strong>
+          <small lang-ko>불안한 정도에 따라 시작할 방법을 찾아요</small><small lang-en>Choose a body or mind signal you feel now, and we’ll show one easy place to start</small>
         </span>
         <svg class="action-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </button>
@@ -394,29 +466,11 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
       <summary>
         <span class="method-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M3 18c1.2-2.8 2.4 2.8 3.6 0s2.4 2.8 3.6 0"/><path d="m17.5 14 .9 2.1 2.3.2-1.8 1.5.6 2.2-2-1.2-2 1.2.6-2.2-1.8-1.5 2.3-.2z"/></svg></span>
         <span class="method-summary-copy">
-          <strong lang-ko>차근차근 마음 가라앉히기<br>12가지 방법</strong><strong lang-en>12 ways to calm your mind step by step</strong>
-          <small lang-ko>진정음악, 진정게임, 호흡안정게임, 같이 숨쉬기, 다른 거 찾아보기 등 편한 방법을 골라요</small><small lang-en>Choose what feels right: calming music, games, breathing games, breathing together, and more</small>
+          <strong lang-ko>12가지 방법 직접 고르기</strong><strong lang-en>12 ways to calm your mind step by step</strong>
+          <small lang-ko>숨 내려놓기, 음악, 다른 하나 찾기 등</small><small lang-en>Breathing, music, games and more</small>
         </span>
         <span class="method-expand"><span lang-ko>하나씩 해보기</span><span lang-en>Try one by one</span><b aria-hidden="true">⌄</b></span>
       </summary>
-    <section class="quick-methods" aria-label="지금 바로 하기 좋은 방법">
-      <p class="quick-methods-title" lang-ko>지금 바로 하기 좋은 3가지</p>
-      <p class="quick-methods-title" lang-en>Three easy ways to start now</p>
-      <div class="quick-method-list">
-        <button type="button" class="quick-method" onclick="go('breath')">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15c0-5 2-9 6-9s6 4 6 9-2 4-6 4-6 1-6-4Z"/></svg>
-          <span lang-ko>숨 내려놓기</span><span lang-en>Let the breath go</span>
-        </button>
-        <button type="button" class="quick-method" onclick="go('ground')">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
-          <span lang-ko>주변에 닻 내리기</span><span lang-en>Anchor around you</span>
-        </button>
-        <button type="button" class="quick-method" onclick="go('music')">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          <span lang-ko>진정 음악</span><span lang-en>Calming sounds</span>
-        </button>
-      </div>
-    </section>
     <div class="stagelabel" lang-ko>숨과 감각으로 몸 달래기</div>
     <div class="stagelabel" lang-en>Soothe the body with breath and sensation</div>
     <div class="menu">
@@ -449,7 +503,7 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
       </button>
       <button type="button" class="mcard" onclick="go('ground')">
         <div class="micon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div class="mbody"><h3 lang-ko>주변에 닻 내리기</h3><h3 lang-en>Anchor to your surroundings</h3><p lang-ko>지금 여기로 주의 돌리기</p><p lang-en>Bring attention to the here and now</p></div>
+        <div class="mbody"><h3 lang-ko>오감 느끼기</h3><h3 lang-en>Anchor to your surroundings</h3><p lang-ko>지금 여기로 주의 돌리기</p><p lang-en>Bring attention to the here and now</p></div>
       </button>
       <button type="button" class="mcard" onclick="go('label')">
         <div class="micon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.35-9.5-8.5C.5 7.5 3 4 6.5 4c2 0 3.5 1.2 4.5 2.7C12 5.2 13.5 4 15.5 4 19 4 21.5 7.5 20.5 11.5 18 15.65 12 20 12 20Z"/></svg></div>
@@ -462,7 +516,7 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     <div class="menu">
       <button type="button" class="mcard" onclick="go('muscle')">
         <div class="micon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8c2-2 4-2 6 0s4 2 8-1M5 16c2 2 4 2 6 0s4-2 8 1"/><path d="M3 12h18"/></svg></div>
-        <div class="mbody"><h3 lang-ko>힘줬다 놓기</h3><h3 lang-en>Tense and release</h3><p lang-ko>전조 때 40초 근육 이완</p><p lang-en>A 40-second muscle release for early signs</p></div>
+        <div class="mbody"><h3 lang-ko>힘줬다 놓기</h3><h3 lang-en>Tense and release</h3><p lang-ko>전조 때 36초 근육 이완</p><p lang-en>A 36-second muscle release for early signs</p></div>
       </button>
       <button type="button" class="mcard" onclick="go('imagery')">
         <div class="micon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 3-3 6 6"/><path d="M3 5h18v14H3z"/><circle cx="16" cy="9" r="2"/></svg></div>
@@ -502,6 +556,10 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     </div>
     </details>
 
+    <div class="help-actions" style="margin-top:12px">
+        <button id="prepareHelp" onclick="openSignage('prepare')"><span lang-ko>내 도움 카드 준비 · 의료정보 관리</span><span lang-en>Prepare my card · Manage medical information</span></button>
+    </div>
+    <div id="offlineBadge" role="status" style="display:none; margin:12px auto; font-size:.85rem; font-weight:700; padding:7px 16px; border-radius:16px; text-align:center"></div>
     <div class="home-more-title"><span lang-ko>더 알아보기</span><span lang-en>Learn more</span></div>
     <div class="menu home-info">
       <button type="button" class="mcard mcard-info" onclick="go('about')">
@@ -553,8 +611,8 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
       </button>
       <button class="obtn" onclick="route('safe')">
         <span lang-ko>조금 진정됐다 / 되짚어보고 싶다</span><span lang-en>I've calmed down a bit</span>
-        <small lang-ko>생각 다시잡기·기록으로 안내</small>
-        <small lang-en>Move to reflection and thought work</small>
+        <small lang-ko>생각을 카드로 살펴보기</small>
+        <small lang-en>Explore your thoughts with cards</small>
       </button>
     </div>
     <div class="reassure" style="margin-top:18px">
@@ -611,7 +669,7 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
       <span lang-en>If you have pain or focusing on body sensations increases anxiety, do not tense. Simply let your shoulders and hands drop, or switch to another method.</span>
     </p>
     <div class="donemsg" id="mDone"><span lang-ko>세 부위를 모두 놓았습니다. 효과를 확인하려 애쓰지 말고, 편해진 만큼만 두세요.</span><span lang-en>You released all three areas. Do not check whether it worked; let any amount of ease be enough.</span></div>
-    <button class="btn" id="mBtn" onclick="toggleMuscle()"><span lang-ko>40초 시작</span><span lang-en>Start 40 seconds</span></button>
+    <button class="btn" id="mBtn" onclick="toggleMuscle()"><span lang-ko>36초 시작</span><span lang-en>Start 36 seconds</span></button>
     <button class="btn" onclick="go('imagery')"><span lang-ko>다음: 편안한 장면 붙잡기 →</span><span lang-en>Next: hold a calming image →</span></button>
     <button class="btn ghost" onclick="go('home')"><span lang-ko>다른 방법 보기</span><span lang-en>See other methods</span></button>
   </div>
@@ -635,7 +693,7 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     <button class="btn" id="iNext" onclick="nextImagery()" style="display:none"><span lang-ko>다음 세부 보기</span><span lang-en>Next detail</span></button>
     <div class="donemsg" id="iDone"><span lang-ko>장면을 선명하게 만들 필요는 없습니다. 잠시 다른 곳에 주의를 둘 수 있었다면 충분합니다.</span><span lang-en>The image does not need to be vivid. Briefly resting attention somewhere else is enough.</span></div>
     <p class="shint" style="background:var(--day-card); border-radius:12px; padding:12px; margin-top:14px;">
-      <span lang-ko>장면이 떠오르지 않거나 불편한 기억이 따라오면 바로 멈추고, 눈을 뜬 채 주변에 닻 내리기로 바꾸세요.</span>
+      <span lang-ko>장면이 떠오르지 않거나 불편한 기억이 따라오면 바로 멈추고, 눈을 뜬 채 오감 느끼기로 바꾸세요.</span>
       <span lang-en>If no image comes, or an uncomfortable memory appears, stop and switch to grounding with your eyes open.</span>
     </p>
     <button class="btn" onclick="go('flash')"><span lang-ko>다음: 생각 다시잡기 →</span><span lang-en>Next: recapture your thoughts →</span></button>
@@ -688,10 +746,10 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     <p class="stitle" lang-ko>사실로 되받기</p><p class="stitle" lang-en>Fact-check the fear</p>
     <p class="shint" lang-ko>공황은 "이 느낌 = 큰일"이라는 잘못된 해석을 연료로 씁니다. 카드를 탭해 사실로 되받으세요.</p>
     <p class="shint" lang-en>Panic runs on the false belief that "this feeling equals danger." Tap the card to counter it with facts.</p>
-    <div class="card" style="cursor:pointer; min-height:90px; display:flex; flex-direction:column; justify-content:center;" onclick="nextFlash()">
-      <div id="fQ" style="font-size:.85rem; color:var(--day-sub)">몸이 이렇게 말할 때…</div>
-      <div id="fA" style="font-size:1.05rem; font-weight:700; margin-top:4px">여기를 탭하세요</div>
-    </div>
+    <button class="card" style="width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer; min-height:90px; display:flex; flex-direction:column; justify-content:center;" onclick="nextFlash()">
+      <span id="fQ" style="font-size:.85rem; color:var(--day-sub)">몸이 이렇게 말할 때…</span>
+      <span id="fA" style="font-size:1.05rem; font-weight:700; margin-top:4px">여기를 탭하세요</span>
+    </button>
     <div class="donemsg" id="cfDone"><span lang-ko>지금의 느낌과 사실을 구분해 보았습니다. 평소와 다르거나 계속 악화되면 도움을 구하세요.</span><span lang-en>You separated the feeling from the facts. Seek help if this is unusual for you or keeps worsening.</span></div>
     <button class="btn" onclick="go('wave')"><span lang-ko>다음: 파도 흘려보내기 →</span><span lang-en>Next: let the wave pass →</span></button>
     <button class="btn ghost" onclick="go('home')"><span lang-ko>다른 방법 보기</span><span lang-en>See other methods</span></button>
@@ -710,14 +768,14 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     </div>
     <div class="donemsg" id="wDone"><span lang-ko>15초 동안 파도를 따라갔습니다. 지금 상태를 살피고 다음 단계를 선택하세요.</span><span lang-en>You followed the wave for 15 seconds. Notice how you feel now and choose the next step.</span></div>
     <button class="btn" onclick="startWave()"><span lang-ko>다시 지켜보기</span><span lang-en>Watch again</span></button>
-    <button class="btn" onclick="go('ground')"><span lang-ko>다음: 주변에 닻 내리기 →</span><span lang-en>Next: anchor to your surroundings →</span></button>
+    <button class="btn" onclick="go('ground')"><span lang-ko>다음: 오감 느끼기 →</span><span lang-en>Next: anchor to your surroundings →</span></button>
     <button class="btn ghost" onclick="go('home')"><span lang-ko>다른 방법 보기</span><span lang-en>See other methods</span></button>
   </div>
 
   <!-- ===== 그라운딩 ===== -->
   <div id="ground" class="screen">
     <button class="back" onclick="go('home')">← <span lang-ko>처음으로</span><span lang-en>Home</span></button>
-    <p class="stitle" lang-ko>주변에 닻 내리기</p><p class="stitle" lang-en>Anchor to your surroundings</p>
+    <p class="stitle" lang-ko>오감 느끼기</p><p class="stitle" lang-en>Anchor to your surroundings</p>
     <p class="shint" lang-ko>지금 있는 곳에서 실제로 찾아보세요. 하나 찾을 때마다 아래 동그라미를 탭하세요.</p>
     <p class="shint" lang-en>Actually look around where you are. Tap a circle each time you find one.</p>
     <div class="card" style="text-align:center; padding:22px 16px;">
@@ -750,8 +808,8 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     <button class="back" onclick="go('home')">← <span lang-ko>처음으로</span><span lang-en>Home</span></button>
     <p class="stitle" lang-ko>지금 어떤 상태에 가까운가요?</p>
     <p class="stitle" lang-en>Which feels closest to now?</p>
-    <p class="shint" lang-ko>잘 모르겠으면 아무거나 눌러보세요. 다 안전합니다.</p>
-    <p class="shint" lang-en>If you're not sure, just tap any one. They're all safe to try.</p>
+    <p class="shint" lang-ko>작은 소리로 시작하고 불편하면 꺼주세요.</p>
+    <p class="shint" lang-en>Start at low volume and stop if uncomfortable.</p>
     <div class="opt">
       <button class="obtn" onclick="selectMusicStyle('low')">
         <span lang-ko>🔔 낮고 깊은 울림</span><span lang-en>🔔 Low, deep resonance</span>
@@ -768,9 +826,10 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     </div>
     <div id="musicPlayer" class="card" style="display:none; margin-top:16px;">
       <div style="display:flex; align-items:center; justify-content:space-between;">
-        <b id="musicNowPlaying">재생 중</b>
+        <b id="musicNowPlaying" role="status">재생 중</b>
         <button class="btn" style="width:auto; margin:0; padding:8px 16px;" onclick="stopMusic()"><span lang-ko>끄기</span><span lang-en>Stop</span></button>
       </div>
+      <button class="btn ghost" hidden id="musicRetry" onclick="retryMusic()"><span lang-ko>재생 가능한 다른 곡 찾기</span><span lang-en>Try another available track</span></button>
       <audio id="audioPlayer" controls style="width:100%; margin-top:10px;" loop></audio>
       <div style="font-size:.78rem; color:var(--day-sub); margin-top:6px;"><span lang-ko>가사 없는 오프라인 음악입니다. 편안하게 느껴지는 소리만 선택하세요.</span><span lang-en>Lyric-free audio available offline. Choose only a sound that feels comfortable.</span></div>
     </div>
@@ -783,8 +842,8 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     <div class="card" style="display:flex; gap:12px; align-items:flex-start;">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--day-accent)" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
       <div style="font-size:.92rem;">
-        <span lang-ko>심장이 뛰고 숨이 가빠지는 건, 몸이 위험을 <b>착각</b>해 경보를 울린 것입니다. 실제 위협에 대비하는 투쟁-도피 반응이 잘못 켜진 것뿐입니다.</span>
-        <span lang-en>Your racing heart and quick breath happen because your body <b>mistakenly</b> sounds an alarm. It's just the fight-or-flight response switching on when there's no real threat.</span>
+        <span lang-ko>공황발작일 때는 실제 위협이 없어도 몸의 경보 반응으로 심장이 빨리 뛰고 숨이 가빠질 수 있습니다. 다른 질환에서도 비슷한 증상이 나타날 수 있습니다.</span>
+        <span lang-en>During a panic attack, your heart and breathing may speed up even without a threat. Other conditions can cause similar symptoms.</span>
       </div>
     </div>
     <div class="card strong" style="text-align:center;">
@@ -822,70 +881,81 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
     <p class="shint" lang-ko>이 앱은 논문과 임상 가이드라인을 참고해 만들었지만, 앱의 각 짧은 개입 자체가 임상시험으로 검증됐다는 뜻은 아닙니다. 아래에서 직접 근거와 한계를 함께 볼 수 있습니다.</p>
     <p class="shint" lang-en>This app draws on research and clinical guidance, but that does not mean each brief in-app exercise has itself been clinically tested. Tap below to see the evidence and its limits.</p>
 
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>숨 내려놓기</span><span lang-en>Let the breath go</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>생리적 한숨 · 스탠퍼드대 2023 연구</span><span lang-en>Physiological sigh · 2023 Stanford study</span></div>
+    </summary>
       <div class="detail"><span lang-ko>스탠퍼드 연구에서는 참가자들이 하루 5분씩 한 달간 호흡법을 연습했고, 날숨 중심의 생리적 한숨 집단에서 기분과 호흡수 개선이 보고됐습니다. 급성 공황 중 앱의 짧은 버전을 직접 시험한 연구는 아닙니다.</span><span lang-en>In the Stanford study, participants practiced breathing for five minutes a day over one month; the exhale-focused cyclic-sighing group showed improvements in mood and respiratory rate. The study did not directly test this app's brief version during acute panic.</span></div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>힘줬다 놓기</span><span lang-en>Tense and release</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>적용 이완 · 공황장애 비교 임상시험 + 2024 체계적 문헌고찰</span><span lang-en>Applied relaxation · panic-disorder trials + 2024 systematic review</span></div>
+    </summary>
       <div class="detail">
-        <span lang-ko>적용 이완은 긴장의 초기 신호를 알아차리고 점점 짧은 시간 안에 몸의 힘을 놓도록 훈련하는 방법입니다. 공황장애 치료 비교시험이 있으며, 점진적 근육 이완에 관한 2024년 체계적 문헌고찰도 성인의 불안 감소 가능성을 보고했습니다. 다만 앱의 40초 버전 자체가 임상시험된 것은 아닙니다.</span>
-        <span lang-en>Applied relaxation trains people to notice early tension and release it in progressively shorter periods. It has been studied in comparative panic-disorder trials, and a 2024 systematic review found that progressive muscle relaxation may reduce adult anxiety. This app's 40-second adaptation has not itself been clinically tested.</span>
+        <span lang-ko>적용 이완은 긴장의 초기 신호를 알아차리고 점점 짧은 시간 안에 몸의 힘을 놓도록 훈련하는 방법입니다. 공황장애 치료 비교시험이 있으며, 점진적 근육 이완에 관한 2024년 체계적 문헌고찰도 성인의 불안 감소 가능성을 보고했습니다. 다만 앱의 36초 버전 자체가 임상시험된 것은 아닙니다.</span>
+        <span lang-en>Applied relaxation trains people to notice early tension and release it in progressively shorter periods. It has been studied in comparative panic-disorder trials, and a 2024 systematic review found that progressive muscle relaxation may reduce adult anxiety. This app's 36-second adaptation has not itself been clinically tested.</span>
       </div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>편안한 장면 붙잡기</span><span lang-en>Hold a calming image</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>NHS 공황 자가대처 안내 · 유도 심상 불안 연구(간접 근거)</span><span lang-en>NHS panic self-help · guided-imagery anxiety research (indirect evidence)</span></div>
+    </summary>
       <div class="detail">
         <span lang-ko>NHS 자가대처 자료는 공황 중 편안한 이미지에 주의를 두는 방법을 제안합니다. 유도 심상은 여러 불안 상황에서 연구됐지만 공황발작에 특화된 근거는 아직 제한적이므로, 이 앱에서는 선택 가능한 보조 방법으로만 제공합니다.</span>
         <span lang-en>NHS self-help material suggests focusing on peaceful, relaxing images during panic. Guided imagery has been studied in several anxiety settings, but panic-specific evidence remains limited, so this app presents it only as an optional aid.</span>
       </div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>집중 게임 2종</span><span lang-en>Two focus games</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>캐주얼 게임·기능성 게임 불안 연구(간접 근거)</span><span lang-en>Casual- and serious-game anxiety research (indirect evidence)</span></div>
+    </summary>
       <div class="detail">
         <span lang-ko>간단한 캐주얼 게임과 불안 대상 기능성 게임 연구에서는 불안·스트레스가 낮아질 가능성이 보고됐습니다. 그러나 급성 공황발작 중 이 두 게임의 효과를 직접 검증한 연구는 없습니다. 그래서 시간제한·점수·감점을 없애고, 치료가 아닌 선택형 주의 전환 도구로만 제공합니다.</span>
         <span lang-en>Studies of simple casual games and serious games for anxiety suggest possible reductions in anxiety and stress. These two games have not been directly tested during acute panic attacks. They therefore have no timer, score, or penalty and are offered only as optional attention-shifting tools, not treatment.</span>
       </div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>찬 기운 쐬기</span><span lang-en>Cold sensation</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>DBT TIPP 기법 · 잠수 반사</span><span lang-en>DBT TIPP skill · dive reflex</span></div>
+    </summary>
       <div class="detail"><span lang-ko>찬 자극은 변증법적행동치료(DBT)의 위기대처 기술에 포함됩니다. 다만 공황발작에 특화된 효과와 속도를 단정하기는 어려워, 이 앱에서는 일부 사람에게 주의를 전환할 수 있는 선택 방법으로 제공합니다.</span><span lang-en>Cold stimulation is included among distress-tolerance skills in dialectical behavior therapy (DBT). Panic-specific effects and speed are uncertain, so this app offers it only as an optional way some people may shift their attention.</span></div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>사실로 되받기</span><span lang-en>Fact-check the fear</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>Clark 공황 인지모델 · 1986</span><span lang-en>Clark cognitive model of panic · 1986</span></div>
+    </summary>
       <div class="detail"><span lang-ko>공황은 신체감각을 위험으로 해석할 때 증폭될 수 있습니다. 이런 해석을 점검하고 다르게 반응하도록 돕는 인지행동치료는 공황장애 치료에 널리 사용됩니다. 이 앱의 짧은 카드 자체가 치료 효과를 보장하지는 않습니다.</span><span lang-en>Panic can intensify when bodily sensations are interpreted as danger. Cognitive behavioral therapy, which helps people examine these interpretations and respond differently, is widely used for panic disorder. This app's brief cards do not guarantee a treatment effect.</span></div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>파도 흘려보내기</span><span lang-en>Let the wave pass</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>수용전념치료(ACT) · Steven Hayes</span><span lang-en>Acceptance and Commitment Therapy (ACT) · Steven Hayes</span></div>
+    </summary>
       <div class="detail"><span lang-ko>ACT는 불편한 감각이나 생각을 즉시 없애려 하기보다 알아차리고 허용하면서 가치 있는 행동을 이어가는 접근입니다. 이 앱의 짧은 파도 애니메이션 자체가 공황을 더 빨리 낮춘다는 직접 근거는 없습니다.</span><span lang-en>ACT encourages noticing and allowing uncomfortable sensations or thoughts while continuing valued action, rather than trying to eliminate them immediately. There is no direct evidence that this app's brief wave animation makes panic ease faster.</span></div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
-      <div class="h"><div class="name"><span lang-ko>주변에 닻 내리기</span><span lang-en>Anchor to your surroundings</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
+    </details>
+    <details class="evbox"><summary>
+      <div class="h"><div class="name"><span lang-ko>오감 느끼기</span><span lang-en>Anchor to your surroundings</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>5-4-3-2-1 그라운딩 · 인지행동치료(CBT)</span><span lang-en>5-4-3-2-1 grounding · cognitive behavioral approaches</span></div>
+    </summary>
       <div class="detail"><span lang-ko>감각을 하나씩 확인하는 그라운딩은 급성 고통과 해리 때 현재 환경으로 주의를 돌리는 안정화 기법입니다. 공황발작의 강도나 지속시간을 직접 줄인다는 근거는 제한적이므로 보조 방법으로 제공합니다.</span><span lang-en>Grounding through the senses is a stabilization technique that redirects attention to the present environment during acute distress or dissociation. Evidence that it directly reduces panic intensity or duration is limited, so it is offered only as an optional aid.</span></div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>전체 진행 순서</span><span lang-en>Overall flow</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>심리적 응급처치(PFA)</span><span lang-en>Psychological First Aid (PFA)</span></div>
+    </summary>
       <div class="detail"><span lang-ko>살피기(Look) → 안정화(Listen) → 연결(Link)의 흐름은 심리적 응급처치(PFA)의 Look, Listen, Link 구조에서 아이디어를 얻었습니다. 이 앱이 공식 PFA 교육이나 전문 지원을 대신하지는 않습니다.</span><span lang-en>The Look, Listen, Link structure of Psychological First Aid inspired this app's flow from checking safety to settling and connecting. The app does not replace formal PFA training or professional support.</span></div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>진정 음악 3종</span><span lang-en>Three calming sound options</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>선택형 오프라인 음악·자연음</span><span lang-en>Optional offline music and nature sounds</span></div>
+    </summary>
       <div class="detail"><span lang-ko>음악과 자연음은 일부 불안 상황에서 이완을 돕는 보조 수단으로 연구됐지만, 세 종류의 소리가 특정 공황 증상에 각각 더 효과적이라는 직접 근거는 없습니다. 이 앱의 분류는 효과 보장이 아니라 사용자가 편한 소리를 고르기 위한 선택지입니다. 저작권은 개발자 본인 소유입니다.</span><span lang-en>Music and nature sounds have been studied as relaxation aids in some anxiety settings, but there is no direct evidence that each of these three options works better for a particular panic symptom. The categories are choices, not effectiveness claims. The developer owns the audio copyright.</span></div>
-    </div>
-    <div class="evbox" onclick="this.classList.toggle('open')">
+    </details>
+    <details class="evbox"><summary>
       <div class="h"><div class="name"><span lang-ko>단계는 왜 정해져 있나요?</span><span lang-en>Why are the steps ordered?</span></div><div class="more"><span lang-ko>더보기 ›</span><span lang-en>More ›</span></div></div>
       <div class="basis"><span lang-ko>행동 부담을 줄이는 안내 순서</span><span lang-en>An order that lowers action burden</span></div>
+    </summary>
       <div class="detail"><span lang-ko>공황 SOS는 먼저 몸을 받치고 힘을 놓는 간단한 행동부터 안내한 뒤, 감각·호흡·생각 다루기로 이어집니다. 이 순서가 치료 효과를 보장한다는 뜻은 아니며, 불편하거나 맞지 않는 단계는 언제든 건너뛸 수 있습니다.</span><span lang-en>Panic SOS starts with simple actions that support the body and release tension, then moves to sensory, breathing, and thought-based options. This order does not guarantee a treatment effect, and any uncomfortable step can be skipped.</span></div>
-    </div>
+    </details>
 
     <div style="border-top:1px solid var(--line-day); padding-top:12px; margin-top:6px;">
       <div style="font-size:.78rem; color:var(--day-sub); line-height:1.7;" lang-ko>
@@ -946,11 +1016,11 @@ body.web-context.lang-en .web-only[lang-en]{display:inline !important;}
       </div>
     </div>
     <div class="card" style="border:1px solid rgba(201,106,90,.3); background:rgba(201,106,90,.06);">
-      <b style="color:var(--danger)" lang-ko>⚠️ 참고 — 이럴 땐 심장 문제일 수 있습니다</b>
-      <b style="color:var(--danger)" lang-en>⚠️ Note — this could be a heart problem</b>
+      <b style="color:var(--danger)" lang-ko>⚠️ 즉시 응급 도움을 요청할 때</b>
+      <b style="color:var(--danger)" lang-en>⚠️ When to seek emergency help</b>
       <div style="font-size:.82rem; color:var(--day-sub); margin-top:4px;">
-        <span lang-ko>많은 공황발작은 수분에서 수십 분 사이 강도가 달라지지만, 시간만으로 구분할 수는 없습니다. 처음 겪는 심한 증상, 실신, 한쪽 마비, 또는 가슴 압박감이 팔·턱·등으로 뻗치며 가라앉지 않으면 망설이지 말고 119에 연락하세요.</span>
-        <span lang-en>Many panic attacks change in intensity over minutes to tens of minutes, but timing alone cannot identify the cause. Call emergency services for severe first-time symptoms, fainting, one-sided weakness, or chest pressure spreading to the arm, jaw, or back that does not ease.</span>
+        <span lang-ko>갑자기 생긴 가슴 통증이나 압박감이 가라앉지 않으면 다른 곳으로 통증이 퍼지지 않아도 즉시 119에 연락하세요. 실신, 심한 호흡곤란, 갑자기 몸 한쪽에 힘이 빠지는 증상도 즉시 도움을 요청하세요. 해외에서는 현지 응급번호를 이용하세요.</span>
+        <span lang-en>Call local emergency services immediately for sudden chest pain or pressure that persists, even if it does not spread. Also call for fainting, severe trouble breathing or sudden weakness on one side.</span>
       </div>
     </div>
     <button class="btn" onclick="go('home')"><span lang-ko>처음으로 돌아가기</span><span lang-en>Back to home</span></button>
@@ -987,7 +1057,7 @@ function openAnalyticsChoices(){ document.getElementById('analyticsConsent').cla
   let saved=null;
   try{ saved=localStorage.getItem(ANALYTICS_CONSENT_KEY); }catch(e){}
   if(saved==='granted') loadAnalytics();
-  else if(saved!=='denied') openAnalyticsChoices();
+  // No analytics until the user opts in from the footer.
 })();
 
 /* ===== 언어 토글 ===== */
@@ -1020,6 +1090,10 @@ function setLang(l){
 
 /* ===== 화면 전환 ===== */
 function go(id){
+  clearTimeout(groundTimer);
+  if(bRun) resetBreath();
+  wT.forEach(clearTimeout); wT=[];
+  if(id!=='music' && currentTrack) stopMusic();
   if(id!=='muscle' && typeof mRun!=='undefined' && mRun) resetMuscle();
   if(id!=='oddgame' && typeof oddTimer!=='undefined' && oddTimer){ clearTimeout(oddTimer); oddTimer=null; }
   if(id!=='pairgame' && typeof pairTimer!=='undefined' && pairTimer){ clearTimeout(pairTimer); pairTimer=null; }
@@ -1035,12 +1109,10 @@ function go(id){
   if(id==='flash') startFlash();
   if(id==='wave') startWave();
   if(id==='label') startLabel();
-  requestAnimationFrame(()=>{
-    const screen=document.getElementById(id);
-    const en=document.body.classList.contains('lang-en');
-    const heading=id==='home' ? screen.querySelector(en?'h1[lang-en]':'h1[lang-ko]') : screen.querySelector(en?'.stitle[lang-en]':'.stitle[lang-ko]');
-    if(heading){ heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
-  });
+  const screen=document.getElementById(id);
+  const en=document.body.classList.contains('lang-en');
+  const heading=id==='home' ? screen.querySelector(en?'h1[lang-en]':'h1[lang-ko]') : screen.querySelector(en?'.stitle[lang-en]':'.stitle[lang-ko]');
+  if(heading){ heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
@@ -1061,7 +1133,7 @@ function resetBreath(){ bRun=false; bN=0; clrB();
   document.getElementById('bBtn').innerHTML = document.body.classList.contains('lang-en') ? 'Start' : '시작';
 }
 function toggleBreath(){ if(bRun){ resetBreath(); return; }
-  bRun=true;
+  resetBreath(); bRun=true;
   document.getElementById('bBtn').textContent = document.body.classList.contains('lang-en') ? 'Stop' : '멈추기';
   document.getElementById('bDone').classList.remove('on'); bCycle();
 }
@@ -1102,11 +1174,11 @@ function resetMuscle(){
   document.getElementById('mAction').textContent=en?'Sit or lean somewhere comfortable':'편하게 앉거나 기대세요';
   document.getElementById('mCount').textContent='0';
   document.getElementById('mDone').classList.remove('on');
-  document.getElementById('mBtn').textContent=en?'Start 40 seconds':'40초 시작';
+  document.getElementById('mBtn').textContent=en?'Start 36 seconds':'36초 시작';
 }
 function toggleMuscle(){
   if(mRun){ resetMuscle(); return; }
-  mRun=true; mPos=0;
+  resetMuscle(); mRun=true; mPos=0;
   document.getElementById('mDone').classList.remove('on');
   document.getElementById('mBtn').textContent=document.body.classList.contains('lang-en')?'Stop':'멈추기';
   runMuscleStep();
@@ -1358,8 +1430,8 @@ const senses=[
   {n:2,sk:'맡을 수 있는 냄새',dk:'주변 냄새 2가지를 찾아 탭하세요.',se:'Things you can smell',de:'Find 2 smells around you.'},
   {n:1,sk:'입안의 맛',dk:'물 한 모금도 좋아요. 1가지 맛을 느끼며 탭하세요.',se:'Something you can taste',de:'A sip of water works too — notice 1 taste.'}
 ];
-let gIdx=0, gLeft=0;
-function startGround(){ gIdx=0;
+let gIdx=0, gLeft=0, groundTimer=null;
+function startGround(){ clearTimeout(groundTimer); gIdx=0;
   document.getElementById('gDone').classList.remove('on');
   document.getElementById('gRestart').style.display='none';
   const cardEl=document.querySelector('#ground .card'); if(cardEl) cardEl.style.opacity=1;
@@ -1370,14 +1442,14 @@ function renderGround(){ const c=senses[gIdx]; gLeft=c.n; const en=document.body
   document.getElementById('gSense').textContent= en ? c.se : c.sk;
   document.getElementById('gDesc').textContent = en ? c.de : c.dk;
   const dots=document.getElementById('gDots'); dots.innerHTML='';
-  for(let i=0;i<c.n;i++){ const d=document.createElement('div');
+  for(let i=0;i<c.n;i++){ const d=document.createElement('button'); d.type='button'; d.setAttribute('aria-pressed','false');
     d.style.cssText='width:38px;height:38px;border-radius:50%;border:2px solid rgba(61,92,77,.3);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--day-sub);cursor:pointer;font-size:.9rem;min-width:38px;';
     d.textContent=i+1; d.onclick=()=>hitDot(d); dots.appendChild(d); }
 }
-function hitDot(el){ if(el.dataset.done) return; el.dataset.done='1';
+function hitDot(el){ if(el.dataset.done) return; el.dataset.done='1'; el.setAttribute('aria-pressed','true');
   el.style.background='var(--day-accent)'; el.style.color='#fff'; el.style.borderColor='var(--day-accent)';
   gLeft--; document.getElementById('gCount').textContent=gLeft;
-  if(gLeft<=0){ setTimeout(()=>{ gIdx++;
+  if(gLeft<=0){ groundTimer=setTimeout(()=>{ gIdx++;
     if(gIdx>=senses.length){
       document.getElementById('gDone').classList.add('on');
       document.getElementById('gRestart').style.display='block';
@@ -1425,17 +1497,47 @@ const musicSets={
   nature:{files:['assets/music/nature-1.mp3','assets/music/nature-2.mp3'], nameKo:'빗소리·파도소리', nameEn:'Rain and ocean sounds'},
   synth:{files:['assets/music/synth-1.mp3','assets/music/synth-2.mp3'], nameKo:'잔잔한 전자음', nameEn:'Soft ambient tones'}
 };
-function selectMusicStyle(key){
-  const set=musicSets[key]; const en=document.body.classList.contains('lang-en');
-  const pick=set.files[Math.floor(Math.random()*set.files.length)];
-  const player=document.getElementById('audioPlayer');
-  player.src=pick;
-  player.play().catch(()=>{});
-  document.getElementById('musicNowPlaying').textContent = (en? set.nameEn : set.nameKo) + (en? ' — playing' : ' — 재생 중');
+const player=document.getElementById('audioPlayer');
+let currentTrack='', musicAttempt=0;
+function musicStatus(ko,en,failed=false){
+  if(!currentTrack) return;
+  const set=Object.values(musicSets).find(item=>item.files.includes(currentTrack));
+  document.getElementById('musicNowPlaying').textContent=document.documentElement.lang==='en'
+    ? set.nameEn+' — '+en : set.nameKo+' · '+ko;
+  document.getElementById('musicRetry').hidden=!failed;
+}
+function musicFailed(){
+  musicStatus('재생할 수 없어요. 저장된 곡이나 연결 상태를 확인해 주세요.','Cannot play. Check downloads or your connection.',true);
+}
+player.addEventListener('playing',()=>musicStatus('재생 중','Playing'));
+player.addEventListener('waiting',()=>musicStatus('불러오는 중','Loading'));
+player.addEventListener('pause',()=>{if(player.paused && !player.error) musicStatus('일시정지','Paused');});
+player.addEventListener('error',()=>{if(player.error) musicFailed();});
+async function playAvailable(files){
+  const attempt=++musicAttempt;
+  let pick=files[0];
+  if(isPublicWeb() && !navigator.onLine && 'caches' in window){
+    try{
+      for(const file of files){
+        if(await caches.match(file)){pick=file;break;}
+      }
+    }catch(e){ /* The player can still try its own cache. */ }
+  }
+  if(attempt!==musicAttempt) return;
+  currentTrack=pick;
   document.getElementById('musicPlayer').style.display='block';
+  musicStatus('불러오는 중','Loading');
+  player.src=pick;
+  try{await player.play();}catch(e){if(attempt===musicAttempt && e.name!=='AbortError') musicFailed();}
+}
+function selectMusicStyle(key){return playAvailable(shuffle(musicSets[key].files));}
+function retryMusic(){
+  return playAvailable(shuffle(Object.values(musicSets).flatMap(set=>set.files).filter(file=>file!==currentTrack)));
 }
 function stopMusic(){
-  const player=document.getElementById('audioPlayer'); player.pause();
+  musicAttempt++;
+  currentTrack='';
+  player.pause();
   document.getElementById('musicPlayer').style.display='none';
 }
 
@@ -1471,82 +1573,106 @@ const sgLibrary={
   relax:{
     pic:()=>'<div class="sg-icon-lg sg-pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8c2-2 4-2 6 0s4 2 8-1M5 16c2 2 4 2 6 0s4-2 8 1"/><path d="M3 12h18"/></svg></div>',
     wordKo:'어깨와 손의 힘 놓기', wordEn:'Release shoulders and hands',
-    hintKo:'앉거나 기대고, 힘을 한 번만 가볍게 놓으세요.', hintEn:'Sit or lean, then gently let the tension go once.'
+    hintKo:'안전한 곳에 앉거나 기대세요. 천천히 힘을 빼세요.', hintEn:'In a safe place, sit or lean back. Let your shoulders and hands relax.'
   }
 };
 
 function buildSgHtml(key){
   const en=document.body.classList.contains('lang-en');
   const item=sgLibrary[key];
-  const total=sgSteps.filter((value)=>value!=='choice' && value!=='faacard').length;
-  const current=sgSteps.slice(0,sgPos+1).filter((value)=>value!=='choice' && value!=='faacard').length;
+  const total=sgSteps.filter(value=>value!=='choice').length;
+  const current=sgSteps.slice(0,sgPos+1).filter(value=>value!=='choice').length;
   return '<div class="sg-step">'+(en?'STEP ':'')+current+(en?' / ':'단계 / ')+total+'</div>'+item.pic()+'<div class="sg-word">'+(en?item.wordEn:item.wordKo)+'</div><div class="sg-hint">'+(en?item.hintEn:item.hintKo)+'</div>';
 }
 
+const sosDialog=document.getElementById('signage');
+const sgContent=document.getElementById('sgBody');
+const english=()=>document.documentElement.lang==='en';
+const tr=(ko,en)=>english()?en:ko;
+let cardView='', cardMessage='';
 function openSignage(mode){
   signageReturnFocus=document.activeElement;
   sgMode=mode;
-  document.getElementById('signage').classList.add('on');
-  const appWrap=document.querySelector('.wrap');
-  appWrap.inert=true;
-  appWrap.setAttribute('aria-hidden','true');
-  if(mode==='emergency'){
-    sgSteps = ['relax','ground','breathe','fact','wave'];
-  } else {
-    sgSteps = ['choice']; // 가이드모드는 증상선택부터 시작
-  }
+  sgSteps=mode==='guided'?['choice']:['relax','ground','breathe','fact','wave'];
   sgPos=0;
+  cardView=mode==='help'?'front':mode==='prepare'?'info':'';
+  cardMessage='';
+  document.body.classList.add('sos-open');
+  sosDialog.classList.add('on');
+  document.querySelector('.wrap').inert=true;
   renderSg();
-  requestAnimationFrame(()=>document.getElementById('sgCloseBtn').focus());
+  document.querySelector('.wrap').setAttribute('aria-hidden','true');
 }
 function dismissSignage(){
-  document.getElementById('signage').classList.remove('on');
-  const appWrap=document.querySelector('.wrap');
-  appWrap.inert=false;
-  appWrap.removeAttribute('aria-hidden');
-  if(signageReturnFocus && typeof signageReturnFocus.focus==='function') signageReturnFocus.focus();
+  cardView='';
+  cardMessage='';
+  sgContent.replaceChildren();
+  sosDialog.classList.remove('on');
+  document.body.classList.remove('sos-open');
+  const wrap=document.querySelector('.wrap');
+  wrap.inert=false;
+  wrap.removeAttribute('aria-hidden');
+  signageReturnFocus?.focus();
 }
-function finishSignage(){
-  dismissSignage();
-  go('link');
+function closeHelp(){
+  if(sgMode==='help'||sgMode==='prepare') return dismissSignage();
+  showCard('');
+}
+function showCard(view,message=''){
+  cardView=view;
+  cardMessage=message;
+  renderSg();
 }
 function renderSg(){
-  const en=document.body.classList.contains('lang-en');
-  const body=document.getElementById('sgBody');
-  const nav=document.getElementById('sgNav');
-  const faaDock=document.querySelector('.sg-faa-dock');
-  const safety=document.getElementById('sgSafety');
+  const en=english();
+  const body=sgContent;
   const step=sgSteps[sgPos];
-  const dots=document.getElementById('sgDots'); dots.innerHTML='';
-  sgSteps.forEach((_,i)=>{ const d=document.createElement('i'); if(i===sgPos)d.className='act'; dots.appendChild(d); });
-  safety.textContent = en
-    ? 'This app does not replace emergency care. For new or severe symptoms, fainting, or chest pain, seek local emergency help.'
-    : '이 앱은 응급진료를 대신하지 않습니다. 처음이거나 심한 증상, 실신, 가슴 통증이 있으면 현지 응급 도움을 요청하세요.';
-  safety.hidden = step!=='choice' && step!=='faacard';
-
-  if(step==='choice'){
-    if(faaDock) faaDock.style.display='block';
+  const choice=step==='choice';
+  const nav=document.getElementById('sgNav');
+  const safety=document.getElementById('sgSafety');
+  const close=document.getElementById('sgCloseBtn');
+  sosDialog.setAttribute('aria-label',cardView?tr('도움 카드','Help card'):tr('공황 SOS 단계별 안내','Step-by-step Panic SOS guide'));
+  close.setAttribute('aria-label',cardView?tr('도움 카드 닫기','Close help card'):tr('공황 SOS 닫기','Close SOS'));
+  close.hidden=cardView==='edit'||cardView==='delete';
+  document.querySelector('.sg-faa-dock').hidden=!!cardView;
+  document.querySelector('.sg-header').hidden=close.hidden;
+  nav.hidden=!!cardView||choice;
+  document.getElementById('sgPrevBtn').disabled=sgPos===0;
+  document.getElementById('sgPrevBtn').style.visibility=sgPos===0?'hidden':'visible';
+  const dots=document.getElementById('sgDots');
+  dots.replaceChildren();
+  if(!cardView) sgSteps.forEach((key,i)=>{
+    if(key==='choice') return;
+    const dot=document.createElement('i');
+    if(i===sgPos) dot.className='act';
+    dots.appendChild(dot);
+  });
+  safety.hidden=cardView==='edit'||cardView==='delete';
+  safety.textContent=tr('처음 겪는 심한 증상, 가슴 통증, 실신, 심한 호흡곤란은 즉시 119에 연락하세요. 해외에서는 현지 응급번호를 이용하세요.','For severe new symptoms, chest pain, fainting or severe trouble breathing, call local emergency services now.');
+  if(cardView) renderFaaCard(body);
+  else if(choice){
     body.innerHTML = '<div class="sg-word" style="font-size:1.5rem; margin-bottom:20px;">'+(en?'How does it feel?':'지금 어떤 느낌인가요?')+'</div>'+
       '<div class="sg-choice">'+
       '<button onclick="sgChoice(&quot;heart&quot;)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg><span class="t">'+(en?'Heart racing':'심장이 뛴다')+'</span></button>'+
       '<button onclick="sgChoice(&quot;thought&quot;)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="9" r="2"/><circle cx="15" cy="9" r="2"/><path d="M4 16c2-2 4-2 6 0s4 2 6 0 4-2 4 0"/></svg><span class="t">'+(en?'Thoughts spinning':'생각이 맴돈다')+'</span></button>'+
       '<button onclick="sgChoice(&quot;vague&quot;)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg><span class="t">'+(en?'Just anxious':'그냥 불안하다')+'</span></button>'+
       '</div>';
-    nav.style.display='none';
-    return;
+  }else{
+    const mid=document.getElementById('sgMidBtn');
+    mid.textContent=sgPos===sgSteps.length-1?tr('마쳤어요','Finish'):tr('다음 단계','Next step');
+    mid.removeAttribute('aria-label');
+    body.innerHTML=buildSgHtml(step);
   }
-  if(faaDock) faaDock.style.display = (step==='faacard') ? 'none' : 'block';
-  if(step==='faacard'){
-    renderFaaCard(body);
-    nav.style.display='flex';
-    document.getElementById('sgMidBtn').textContent = en? 'Done':'됐어요';
-    document.getElementById('sgMidBtn').setAttribute('aria-label',en?'Done':'됐어요');
-    return;
+  // Announce the current action without reading private fields aloud as a group.
+  const heading=body.querySelector('.sg-word,.faa-kr,h2')||body;
+  const hint=body.querySelector('.sg-hint');
+  if(hint){
+    hint.id='stepHint';
+    heading.setAttribute('aria-describedby','stepHint');
   }
-  nav.style.display='flex';
-  document.getElementById('sgMidBtn').textContent = sgPos===sgSteps.length-1 ? (en?'Finish':'마쳤어요') : (en?'Next step':'다음 단계');
-  document.getElementById('sgMidBtn').setAttribute('aria-label',sgPos===sgSteps.length-1 ? (en?'Finish':'마쳤어요') : (en?'Next step':'다음 단계'));
-  body.innerHTML = buildSgHtml(step);
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  sosDialog.scrollTop=0;
 }
 function sgChoice(kind){
   // 먼저 몸을 받치고, 감각·호흡을 거쳐 생각 다루기로 이어지는 고정 단계.
@@ -1557,73 +1683,139 @@ function sgChoice(kind){
   renderSg();
 }
 function sgNext(){
+  if(sgPos+1===sgSteps.length){dismissSignage();go('link');return;}
   sgPos++;
-  if(sgPos>=sgSteps.length){ finishSignage(); return; }
   renderSg();
 }
-function sgPrev(){
-  if(sgPos>0){ sgPos--; renderSg(); }
+function sgPrev(){if(sgPos>0){sgPos--;renderSg();}}
+function openFaaFromSignage(){showCard('front');}
+function handleAppBack(){
+  if(sosDialog.classList.contains('on')){
+    if(cardView==='edit'||cardView==='delete') showCard('info');
+    else if(cardView==='info' && sgMode!=='prepare') showCard('front');
+    else if(cardView) closeHelp();
+    else if(sgPos>0) sgPrev();
+    else dismissSignage();
+    return true;
+  }
+  if(document.getElementById('analyticsConsent').classList.contains('on')){
+    document.getElementById('analyticsConsent').classList.remove('on');
+    return true;
+  }
+  if(!document.getElementById('home').classList.contains('on')){go('home');return true;}
+  return false;
 }
-
-/* ===== 승무원 카드 (SOS 중 언제든 진입 가능하도록 sgSteps에 추가하는 방식 대신 별도 오버레이) ===== */
-let faaFlipped=false;
-function openFaaFromSignage(){
-  sgSteps=[...sgSteps.slice(0,sgPos+1),'faacard',...sgSteps.slice(sgPos+1)];
-  sgPos++;
-  faaFlipped=false;
-  renderSg();
-}
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && handleAppBack()) event.preventDefault();
+  if(event.key!=='Tab'||!sosDialog.classList.contains('on')) return;
+  const controls=[...sosDialog.querySelectorAll('button:not(:disabled),input')].filter(x=>x.getClientRects().length);
+  const first=controls[0],last=controls[controls.length-1];
+  if(event.shiftKey && (document.activeElement===first||!controls.includes(document.activeElement))){
+    event.preventDefault();last.focus();
+  }else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
+});
 function getFaaInfo(){
-  try{ return JSON.parse(localStorage.getItem('faaInfo')||'{}'); }catch(e){ return {}; }
+  const info=JSON.parse(localStorage.getItem('faaInfo')||'{}');
+  if(!info || typeof info!=='object') throw new Error('Invalid card');
+  return info;
 }
-function escapeHtml(value){
-  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-  })[char]);
+function saveFaaInfo(event){
+  event.preventDefault();
+  const info={};
+  for(const [key,value] of new FormData(event.currentTarget)) info[key]=value.trim();
+  try{localStorage.setItem('faaInfo',JSON.stringify(info));}
+  catch(e){
+    document.getElementById('faaError').textContent=tr('저장하지 못했습니다. 입력값은 화면에 남아 있어요. 기기 저장 공간과 권한을 확인하세요.','Could not save. Your entries are still here. Check device storage and permissions.');
+    return;
+  }
+  showCard('info',tr('저장했습니다.','Saved.'));
 }
-function saveFaaInfo(){
-  const diagnosis=document.getElementById('faaDiagnosisInput').value.trim();
-  const med=document.getElementById('faaMedInput').value.trim();
-  const all=document.getElementById('faaAllergyInput').value.trim();
-  localStorage.setItem('faaInfo', JSON.stringify({diagnosis:diagnosis, med:med, allergy:all}));
-  faaEditing=false;
-  renderFaaCard(document.getElementById('sgBody'));
+function deleteFaaInfo(){
+  try{localStorage.removeItem('faaInfo');}
+  catch(e){
+    document.getElementById('faaError').textContent=tr('삭제하지 못했습니다. 저장소 권한을 확인하세요.','Could not delete. Check storage access.');
+    return;
+  }
+  showCard('info',tr('의료정보를 삭제했습니다.','Medical information deleted.'));
 }
-let faaEditing=false;
-function faaEdit(){ faaEditing=true; renderFaaCard(document.getElementById('sgBody')); }
 function renderFaaCard(body){
-  const en=document.body.classList.contains('lang-en');
-  if(!faaFlipped){
-    body.innerHTML = '<div class="faa-card">'+
-      '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'+
-      '<div class="faa-kr">공황 증상으로 도움이 필요합니다</div><div class="faa-en">I may be having a panic attack</div>'+
-      '<div class="faa-help">도움이 필요합니다 / I need help</div>'+
-      '<button class="faa-flip" onclick="faaFlip()" aria-label="'+(en?'View medical information':'의료정보 보기')+'">의료정보 보기 / medical info</button>'+
-      '</div>';
-  } else {
-    const info=getFaaInfo();
-    const safeDiagnosis=escapeHtml(info.diagnosis);
-    const safeMed=escapeHtml(info.med);
-    const safeAllergy=escapeHtml(info.allergy);
-    if(faaEditing){
-      body.innerHTML = '<div class="faa-back">'+
-        '<h4>의료진에게 받은 진단(선택) / Clinician diagnosis (optional)</h4><input id="faaDiagnosisInput" value="'+safeDiagnosis+'" placeholder="진단을 받은 경우에만 입력 / Enter only if diagnosed">'+
-        '<h4>복용약 / Medication</h4><input id="faaMedInput" value="'+safeMed+'" placeholder="예: 자낙스 0.25mg / Xanax 0.25mg">'+
-        '<h4 style="margin-top:10px">알레르기 / Allergy</h4><input id="faaAllergyInput" value="'+safeAllergy+'" placeholder="예: 페니실린 / Penicillin">'+
-        '<button class="faa-flip" onclick="saveFaaInfo()" aria-label="'+(en?'Save medical information':'의료정보 저장')+'" style="margin-top:12px; background:var(--faa-ink); color:#fff;">저장 / save</button>'+
-        '</div>';
-    } else {
-        body.innerHTML = '<div class="faa-back">'+
-        (safeDiagnosis?'<h4>의료진에게 받은 진단 / Clinician diagnosis</h4><div class="row">'+safeDiagnosis+'</div>':'')+
-        '<h4 style="margin-top:10px">복용약 / Medication</h4><div class="row" id="faaMed">'+(safeMed || '<span style="color:#999">미입력 · not entered</span>')+'</div>'+
-        '<h4 style="margin-top:10px">알레르기 / Allergy</h4><div class="row" id="faaAllergy">'+(safeAllergy || '<span style="color:#999">미입력 · not entered</span>')+'</div>'+
-        '<button class="faa-flip" onclick="faaEdit()" aria-label="'+(en?'Enter or edit medical information':'의료정보 입력 또는 수정')+'" style="margin-top:12px;">정보 입력·수정 / edit info</button>'+
-        '<button class="faa-flip" onclick="faaFlip()" aria-label="'+(en?'Back to help card':'도움 카드로 돌아가기')+'" style="margin-top:8px;">‹ 뒤로 / back</button>'+
-        '</div>';
+  const done=sgMode==='help'||sgMode==='prepare'?tr('홈으로','Home'):tr('안내로 돌아가기','Return to guide');
+  if(cardView==='front'){
+    body.innerHTML='<div class="faa-card">'+
+      '<div class="faa-kr">공황 증상 같아요.<br>도와주세요.</div>'+
+      '<div class="faa-en">I may be having a panic attack. I need help.</div>'+
+      '<div class="faa-help">잠시 옆에 있어 주세요.<br>Please stay with me.</div>'+
+      '<button class="faa-flip" onclick="showCard(&quot;info&quot;)">의료정보 보기 / Medical info</button>'+
+      '<button class="faa-flip faa-primary" onclick="closeHelp()">'+done+'</button></div>';
+    return;
+  }
+  const box=document.createElement('div');
+  box.className='faa-back';
+  body.replaceChildren(box);
+  function add(tag,text,parent=box){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    parent.appendChild(el);
+    return el;
+  }
+  function action(text,handler,primary=false,parent=box){
+    const button=add('button',text,parent);
+    button.type='button';
+    button.className='faa-flip'+(primary?' faa-primary':'');
+    button.onclick=handler;
+    return button;
+  }
+  function errorBox(){
+    const alert=add('p','');
+    alert.id='faaError';
+    alert.setAttribute('role','alert');
+  }
+  const back=()=>showCard('info');
+  if(cardView==='delete'){
+    add('h2',tr('의료정보를 삭제할까요?','Delete medical information?'));
+    add('p',tr('저장된 진단, 복용약, 알레르기를 모두 지웁니다. 되돌릴 수 없습니다.','This permanently removes your diagnosis, medication and allergies.'));
+    errorBox();
+    action(tr('취소','Cancel'),back);
+    action(tr('모두 삭제','Delete all'),deleteFaaInfo,true);
+    return;
+  }
+  const editing=cardView==='edit';
+  add('h2',editing?tr('의료정보 입력·수정','Edit medical information'):'의료정보 / Medical info');
+  if(cardMessage) add('p',cardMessage).setAttribute('role','status');
+  let info;
+  try{info=getFaaInfo();}catch(e){
+    add('p',tr('저장된 정보를 읽을 수 없습니다. 저장소 설정을 확인하세요.','Cannot read saved information. Check storage settings.'));
+    action(tr('돌아가기','Go back'),closeHelp);
+    return;
+  }
+  const fields=[['diagnosis','의료진 진단 / Diagnosis'],['med','복용약 / Medication'],['allergy','알레르기 / Allergies']];
+  if(editing){
+    add('p',tr('모두 선택 사항입니다. 진단명은 의료진에게 진단받은 경우만 적어 주세요.','All fields are optional. Only enter a clinician’s diagnosis.'));
+    const form=add('form','');
+    form.autocomplete='off';
+    form.onsubmit=saveFaaInfo;
+    for(const [key,title] of fields){
+      const label=add('label',title,form);
+      const field=add('input','',label);
+      field.name=key;
+      field.value=info[key]||'';
     }
+    errorBox();
+    const save=action(tr('저장','Save'),null,true,form);
+    save.type='submit';
+    action(tr('취소','Cancel'),back);
+  }else{
+    for(const [key,title] of fields){
+      add('h4',title);
+      add('div',info[key]||'미입력 / Not entered').className='row';
+    }
+    add('p',tr('이 기기에서 카드를 여는 사람은 내용을 볼 수 있어요. 공용 기기에서는 사용 후 삭제하세요.','Anyone who opens this card here can see it. Delete after use on shared devices.'));
+    action(tr('정보 입력·수정','Edit information'),()=>showCard('edit'),true);
+    if(Object.keys(info).length) action(tr('의료정보 삭제','Delete information'),()=>showCard('delete'));
+    if(sgMode!=='prepare') action(tr('도움 카드로','Back to card'),()=>showCard('front'));
+    action(done,closeHelp);
   }
 }
-function faaFlip(){ faaFlipped=!faaFlipped; faaEditing=false; renderFaaCard(document.getElementById('sgBody')); }
 
 /* ===== PWA: 서비스워커 등록(오프라인 작동) ===== */
 if(isPublicWeb() && 'serviceWorker' in navigator){
@@ -1639,7 +1831,7 @@ function initOfflineBadge(){
   var badge = document.getElementById('offlineBadge');
   if(!badge) return;
 
-  var alreadyShownReady = false;
+  let retryTimer, hideTimer, retries=0;
 
   function paint(status){
     if(!status){ badge.style.display='none'; return; }
@@ -1648,16 +1840,15 @@ function initOfflineBadge(){
       badge.textContent = (document.documentElement.lang==='en' ? '✓ Offline ready' : '✓ 오프라인 준비 완료');
       badge.style.background = '#dcefe0';
       badge.style.color = '#1f6b3a';
-      // 완료 배지는 5초간 보여준 뒤 자동으로 숨긴다(화면을 계속 가리지 않도록)
-      if(!alreadyShownReady){
-        alreadyShownReady = true;
-        setTimeout(function(){ badge.style.display='none'; }, 5000);
-      }
+      clearTimeout(hideTimer);
+      hideTimer=setTimeout(()=>{badge.style.display='none';},5000);
     } else {
+      clearTimeout(hideTimer);
       var n = status.cachedCount, t = status.totalCount;
       badge.textContent = (document.documentElement.lang==='en'
         ? 'Downloading offline sounds ('+n+'/'+t+')'
         : '오프라인 저장 중 ('+n+'/'+t+')');
+      if(!navigator.onLine || retries>=3) badge.textContent=tr('저장된 음악 ','Saved tracks ')+n+'/'+t;
       badge.style.background = '#fff3d6';
       badge.style.color = '#8a5a00';
     }
@@ -1666,20 +1857,23 @@ function initOfflineBadge(){
   function ask(){
     if(navigator.serviceWorker.controller){
       navigator.serviceWorker.controller.postMessage({type:'CHECK_MUSIC_CACHE'});
-      navigator.serviceWorker.controller.postMessage({type:'START_MUSIC_CACHE'});
+      if(navigator.onLine) navigator.serviceWorker.controller.postMessage({type:'START_MUSIC_CACHE'});
     }
   }
 
   navigator.serviceWorker.addEventListener('message', function(ev){
     if(ev.data && ev.data.type==='MUSIC_CACHE_STATUS'){
       paint(ev.data);
-      // 아직 다 안 받았으면 잠시 후 다시 확인(다운로드 진행 반영)
-      if(!ev.data.ready) setTimeout(ask, 3000);
+      clearTimeout(retryTimer);
+      if(!ev.data.ready && navigator.onLine && retries<3){
+        retryTimer=setTimeout(()=>{retries++;ask();},5000);
+      }
     }
   });
 
   ask();
-  setTimeout(ask, 1500); // 컨트롤러 연결 직후 타이밍 보정
+  navigator.serviceWorker.addEventListener('controllerchange',ask);
+  window.addEventListener('online',()=>{retries=0;ask();});
 }
 </script>
 </body>

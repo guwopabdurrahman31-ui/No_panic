@@ -36,14 +36,13 @@ fi
 
 SIGNING_SECRET="$(security find-generic-password -a "$KEYCHAIN_ACCOUNT" -s "$KEYCHAIN_SERVICE" -w)"
 
-rsync -a \
-  --exclude '.git/' \
-  --exclude '.gradle/' \
-  --exclude 'build/' \
-  --exclude 'app/build/' \
-  --exclude 'play-store/signing/' \
-  --exclude '._*' \
-  "$PROJECT_DIR/" "$BUILD_TMP/source/"
+# Copy only build inputs. Keep signing files, reports and previous releases out of the staging tree.
+mkdir -p "$BUILD_TMP/source/app"
+(
+  cd "$PROJECT_DIR"
+  rsync -a --exclude '._*' --exclude '.DS_Store' gradle gradlew gradle.properties build.gradle settings.gradle assets index.html privacy_policy.html creator.html COPYRIGHT.txt manifest.json "$BUILD_TMP/source/"
+  rsync -a --exclude '._*' --exclude '.DS_Store' app/src app/build.gradle "$BUILD_TMP/source/app/"
+)
 
 export JAVA_HOME ANDROID_HOME
 export PANIC_PASS_KEYSTORE="$KEYSTORE_PATH"
