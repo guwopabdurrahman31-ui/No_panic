@@ -48,9 +48,19 @@ def check(browser, url):
                     assert box['y']+box['height']<=height,box
                 quick.click()
                 assert visible('#'+target)
+                if target=='breath':
+                    assert e("bText.parentNode===bOrb.parentNode && parseFloat(getComputedStyle(bText).fontSize)>=26")
+                    assert e("bText.getBoundingClientRect().width<=document.getElementById('breath').clientWidth && document.documentElement.scrollWidth<=innerWidth")
+                    if height>=568:
+                        assert e("bBtn.getBoundingClientRect().bottom<=innerHeight")
+                    click('#bBtn')
+                    assert e("bRun && getComputedStyle(bText).transform==='none'")
+                    if width==360 and lang=='ko': snap('breathing')
+                    click('#bBtn')
+                    assert e("!bRun && bN===0")
                 click('#'+target+' .back')
             click('.home-action-sos')
-            assert e("sgSteps[sgPos]==='relax' && !sgSafety.hidden && sgSafety.getBoundingClientRect().bottom<=sgNav.getBoundingClientRect().top")
+            assert e("sgSteps[sgPos]==='relax' && sgSafety.hidden && !sgSafety.textContent && !sgBody.querySelector('.sg-hint')")
             assert not visible('#analyticsConsent') and not visible('#offlineBadge')
             if width==360 and lang=='ko': snap('start-fixed')
             click('#sgMidBtn')
@@ -58,7 +68,7 @@ def check(browser, url):
             assert not visible('#sgNav') and visible('#sgSafety')
             assert e('sgBody.getBoundingClientRect().bottom<=sgSafety.getBoundingClientRect().top && signage.scrollWidth<=signage.clientWidth')
             click('.faa-card .faa-primary')
-            assert e("sgPos===1 && sgSteps[sgPos]==='ground'")
+            assert e("sgPos===1 && sgSteps[sgPos]==='ground' && sgSafety.hidden")
             click('#sgFaaBtn')
             click('#sgCloseBtn')
             assert e("sgPos===1 && !cardView")
@@ -104,7 +114,9 @@ def check(browser, url):
         assert visible('#link')
         click('#link .back')
     click('.home-action-sos')
-    for _ in range(5): click('#sgMidBtn')
+    for _ in range(5):
+        assert e("sgSafety.hidden && !sgSafety.textContent && sgBody.querySelectorAll('.sg-word').length===1 && !sgBody.innerText.includes('119')")
+        click('#sgMidBtn')
     assert visible('#link')
     click('#link .back')
     for i,screen in [(1,'muscle'),(2,'flash')]:
